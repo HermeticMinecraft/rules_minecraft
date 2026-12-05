@@ -1,0 +1,9 @@
+load(":manifest_test.bzl", "manifest_target_test")
+load(":naming_test.bzl", "naming_test_suite")
+
+naming_test_suite(name = "naming_test")
+
+manifest_target_test(
+    name = "manifest_test",
+    manifest = "@minecraft//1.21.1:manifest",
+)
