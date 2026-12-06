@@ -1,3 +1,5 @@
+load("@rules_java//java:java_library.bzl", "java_library")
+
 alias(
     name = "manifest",
     actual = "@{manifest_repo}//:version.json",
@@ -28,8 +30,15 @@ alias(
     visibility = ["//visibility:public"],
 )
 
-alias(
+java_library(
     name = "libraries",
-    actual = "@{libraries_repo}//:libraries",
+    exports = [
+        "@{libraries_common_repo}//:libraries",
+    ] + select({
+        "@platforms//os:linux": ["@{libraries_linux_repo}//:libraries"],
+        "@platforms//os:macos": ["@{libraries_osx_repo}//:libraries"],
+        "@platforms//os:windows": ["@{libraries_windows_repo}//:libraries"],
+        "//conditions:default": [],
+    }),
     visibility = ["//visibility:public"],
 )

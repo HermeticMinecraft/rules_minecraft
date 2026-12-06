@@ -1,10 +1,13 @@
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load(":integrity_test.bzl", "integrity_test_suite")
+load(":libraries_test.bzl", "libraries_test_suite")
 load(":naming_test.bzl", "naming_test_suite")
 
 naming_test_suite(name = "naming_test")
 
 integrity_test_suite(name = "integrity_test")
+
+libraries_test_suite(name = "libraries_test")
 
 build_test(
     name = "downloads_build_test",

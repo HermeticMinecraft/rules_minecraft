@@ -1,6 +1,7 @@
 load(
     "//minecraft/private/repos:naming.bzl",
     "DOWNLOAD_ARTIFACTS",
+    "LIBRARY_PLATFORMS",
     "download_repo_name",
     "libraries_repo_name",
     "manifest_repo_name",
@@ -10,10 +11,11 @@ def _version_substitutions(version):
     # type: (string) -> dict[string, string]
     subs = {
         "{manifest_repo}": manifest_repo_name(version),
-        "{libraries_repo}": libraries_repo_name(version),
     }
     for key in DOWNLOAD_ARTIFACTS:
         subs["{" + key + "_repo}"] = download_repo_name(version, key)
+    for platform in LIBRARY_PLATFORMS:
+        subs["{libraries_" + platform + "_repo}"] = libraries_repo_name(version, platform)
     return subs
 
 def _minecraft_hub_repo_impl(repository_ctx):
