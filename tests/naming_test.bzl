@@ -1,3 +1,4 @@
+load("@bazel_skylib//lib:partial.bzl", "partial")
 load("@bazel_skylib//lib:unittest.bzl", "asserts", "unittest")
 load("//minecraft/private/repos:naming.bzl", "sanitize_version")
 
@@ -16,5 +17,5 @@ def naming_test_suite(name):
     # type: (string) -> None
     unittest.suite(
         name,
-        _sanitize_version_test,
+        partial.make(_sanitize_version_test, size = "small"),
     )

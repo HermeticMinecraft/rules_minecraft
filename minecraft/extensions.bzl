@@ -51,6 +51,7 @@ def _minecraft_module_impl(module_ctx):
         minecraft_manifest_repo(
             name = manifest_repo,
             url = info["url"],
+            sha1 = info["sha1"],
         )
         manifest_label = "@{}//:version.json".format(manifest_repo)
         for key, filename in DOWNLOAD_ARTIFACTS.items():

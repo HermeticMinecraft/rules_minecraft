@@ -1,3 +1,5 @@
+load("//minecraft/private/repos:integrity.bzl", "sha1_to_integrity")
+
 _BUILD_TEMPLATE = """\
 exports_files([{output}], visibility = ["//visibility:public"])
 """
@@ -14,9 +16,11 @@ def _minecraft_download_repo_impl(repository_ctx):
             download_key,
         ))
 
+    download = downloads[download_key]
     repository_ctx.download(
-        url = downloads[download_key]["url"],
+        url = download["url"],
         output = repository_ctx.attr.output,
+        integrity = sha1_to_integrity(download["sha1"]),
     )
     repository_ctx.file(
         "BUILD.bazel",

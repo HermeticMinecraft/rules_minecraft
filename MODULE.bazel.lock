@@ -190,14 +190,15 @@
   "moduleExtensions": {
     "//minecraft:extensions.bzl%minecraft": {
       "general": {
-        "bzlTransitiveDigest": "/9jyIzioFAylOogEJiag97s4LRisJKQLWySn4KVYuwM=",
+        "bzlTransitiveDigest": "wxDYk/do4PIDbx809nlVC8mxDJG1OdQ317SaTjK/x9E=",
         "usagesDigest": "Acpn0rfk6LhqPyEqexjQ/O+T/GN+AQV91GOpddgbohs=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "minecraft_1_21_1_manifest": {
             "repoRuleId": "@@//minecraft/private/repos:manifest.bzl%minecraft_manifest_repo",
             "attributes": {
-              "url": "https://piston-meta.mojang.com/v1/packages/c2edce3f2e7ea75b0bb0cdf778c6876aa00f2b14/1.21.1.json"
+              "url": "https://piston-meta.mojang.com/v1/packages/c2edce3f2e7ea75b0bb0cdf778c6876aa00f2b14/1.21.1.json",
+              "sha1": "c2edce3f2e7ea75b0bb0cdf778c6876aa00f2b14"
             }
           },
           "minecraft_1_21_1_client": {
