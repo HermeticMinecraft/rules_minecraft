@@ -1,0 +1,8 @@
+common:ci --lockfile_mode=error
+common:ci --color=yes
+common:ci --curses=no
+common:ci --show_progress_rate_limit=5
+common:ci --announce_rc
+common:ci --java_runtime_version=remotejdk_21
+
+test:ci --test_output=errors

@@ -1,0 +1,38 @@
+steps:
+  - label: ":linux: test"
+    if: build.branch == pipeline.default_branch || build.pull_request.id != null
+    agents:
+      queue: linux-small
+    image: gcr.io/bazel-public/ubuntu2404:latest
+    cache:
+      name: bazel-linux
+      paths:
+        - /tmp/bazel
+      size: 20g
+    env:
+      BAZELISK_HOME: /tmp/bazel/bazelisk
+    command: bazel test --config=ci --repository_cache=/tmp/bazel/repository //...
+
+  - label: ":mac: test"
+    if: build.branch == pipeline.default_branch || build.pull_request.id != null
+    agents:
+      queue: macos-medium
+    cache:
+      name: bazel-macos
+      paths:
+        - /tmp/bazel
+      size: 20g
+    env:
+      BAZELISK_HOME: /tmp/bazel/bazelisk
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    command:
+      - brew install bazelisk
+      - bazel test --config=ci --repository_cache=/tmp/bazel/repository //...
+
+  - label: ":windows: test"
+    if: build.branch == pipeline.default_branch || build.pull_request.id != null
+    agents:
+      queue: windows-medium
+    command:
+      - choco install bazelisk --yes --no-progress
+      - bazelisk --output_user_root=C:/b test --config=ci //...
