@@ -1,4 +1,11 @@
+load("@rules_java//java:java_import.bzl", "java_import")
 load("@rules_java//java:java_library.bzl", "java_library")
+
+alias(
+    name = "{version}",
+    actual = "@{manifest_repo}//:version",
+    visibility = ["//visibility:public"],
+)
 
 alias(
     name = "manifest",
@@ -46,5 +53,11 @@ java_library(
         "@platforms//os:windows": ["@{libraries_windows_repo}//:libraries"],
         "//conditions:default": [],
     }),
+    visibility = ["//visibility:public"],
+)
+
+java_import(
+    name = "client_lib",
+    jars = [":client"],
     visibility = ["//visibility:public"],
 )

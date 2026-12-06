@@ -1,8 +1,10 @@
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@rules_java//java:java_library.bzl", "java_library")
 load(":assets_test.bzl", "assets_test_suite")
 load(":integrity_test.bzl", "integrity_test_suite")
 load(":libraries_test.bzl", "libraries_test_suite")
 load(":naming_test.bzl", "naming_test_suite")
+load(":version_test.bzl", "version_info_test")
 
 naming_test_suite(name = "naming_test")
 
@@ -12,12 +14,29 @@ libraries_test_suite(name = "libraries_test")
 
 assets_test_suite(name = "assets_test")
 
+version_info_test(
+    name = "version_info_test",
+    size = "small",
+    target_under_test = "@minecraft//1.21.1",
+)
+
+java_library(
+    name = "client_compile_check",
+    srcs = ["ClientCompileCheck.java"],
+    deps = [
+        "@minecraft//1.21.1:client_lib",
+        "@minecraft//1.21.1:libraries",
+    ],
+)
+
 build_test(
     name = "downloads_build_test",
     size = "small",
     targets = [
+        ":client_compile_check",
         "@minecraft//1.21.1:manifest",
         "@minecraft//1.21.1:client",
+        "@minecraft//1.21.1:client_lib",
         "@minecraft//1.21.1:client_mappings",
         "@minecraft//1.21.1:server",
         "@minecraft//1.21.1:server_mappings",

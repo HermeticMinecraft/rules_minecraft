@@ -11,6 +11,7 @@ load(
 def _version_substitutions(version):
     # type: (string) -> dict[string, string]
     subs = {
+        "{version}": version,
         "{manifest_repo}": manifest_repo_name(version),
         "{assets_repo}": assets_repo_name(version),
     }

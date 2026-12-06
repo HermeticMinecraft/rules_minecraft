@@ -190,7 +190,7 @@
   "moduleExtensions": {
     "//minecraft:extensions.bzl%minecraft": {
       "general": {
-        "bzlTransitiveDigest": "xsy9lpOlDErqIo0oSBht1BuQJRngXD/Sfq5dbYgidU4=",
+        "bzlTransitiveDigest": "9Y99ZfRaUdqR4K0Q+zIWKrThBaNwFSppaCh5NaDP35w=",
         "usagesDigest": "Acpn0rfk6LhqPyEqexjQ/O+T/GN+AQV91GOpddgbohs=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
