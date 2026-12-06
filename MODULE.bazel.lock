@@ -190,7 +190,7 @@
   "moduleExtensions": {
     "//minecraft:extensions.bzl%minecraft": {
       "general": {
-        "bzlTransitiveDigest": "Uey2nDz/epbzk3wcfTwr42a3PXNJQ9SkNzSOh+IFMjo=",
+        "bzlTransitiveDigest": "xsy9lpOlDErqIo0oSBht1BuQJRngXD/Sfq5dbYgidU4=",
         "usagesDigest": "Acpn0rfk6LhqPyEqexjQ/O+T/GN+AQV91GOpddgbohs=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
@@ -233,8 +233,36 @@
               "output": "server_mappings.txt"
             }
           },
-          "minecraft_1_21_1_libraries": {
+          "minecraft_1_21_1_libraries_common": {
             "repoRuleId": "@@//minecraft/private/repos:libraries.bzl%minecraft_libraries_repo",
+            "attributes": {
+              "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json",
+              "platform": "common"
+            }
+          },
+          "minecraft_1_21_1_libraries_linux": {
+            "repoRuleId": "@@//minecraft/private/repos:libraries.bzl%minecraft_libraries_repo",
+            "attributes": {
+              "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json",
+              "platform": "linux"
+            }
+          },
+          "minecraft_1_21_1_libraries_osx": {
+            "repoRuleId": "@@//minecraft/private/repos:libraries.bzl%minecraft_libraries_repo",
+            "attributes": {
+              "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json",
+              "platform": "osx"
+            }
+          },
+          "minecraft_1_21_1_libraries_windows": {
+            "repoRuleId": "@@//minecraft/private/repos:libraries.bzl%minecraft_libraries_repo",
+            "attributes": {
+              "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json",
+              "platform": "windows"
+            }
+          },
+          "minecraft_1_21_1_assets": {
+            "repoRuleId": "@@//minecraft/private/repos:assets.bzl%minecraft_assets_repo",
             "attributes": {
               "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json"
             }

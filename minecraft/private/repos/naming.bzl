@@ -34,3 +34,7 @@ def download_repo_name(version, key):
 def libraries_repo_name(version, platform):
     # type: (string, string) -> string
     return "minecraft_{}_libraries_{}".format(sanitize_version(version), platform)
+
+def assets_repo_name(version):
+    # type: (string) -> string
+    return "minecraft_{}_assets".format(sanitize_version(version))

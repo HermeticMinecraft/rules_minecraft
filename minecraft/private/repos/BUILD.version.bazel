@@ -30,6 +30,12 @@ alias(
     visibility = ["//visibility:public"],
 )
 
+alias(
+    name = "assets",
+    actual = "@{assets_repo}//:assets",
+    visibility = ["//visibility:public"],
+)
+
 java_library(
     name = "libraries",
     exports = [

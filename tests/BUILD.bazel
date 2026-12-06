@@ -1,4 +1,5 @@
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load(":assets_test.bzl", "assets_test_suite")
 load(":integrity_test.bzl", "integrity_test_suite")
 load(":libraries_test.bzl", "libraries_test_suite")
 load(":naming_test.bzl", "naming_test_suite")
@@ -8,6 +9,8 @@ naming_test_suite(name = "naming_test")
 integrity_test_suite(name = "integrity_test")
 
 libraries_test_suite(name = "libraries_test")
+
+assets_test_suite(name = "assets_test")
 
 build_test(
     name = "downloads_build_test",
@@ -19,5 +22,14 @@ build_test(
         "@minecraft//1.21.1:server",
         "@minecraft//1.21.1:server_mappings",
         "@minecraft//1.21.1:libraries",
+    ],
+)
+
+build_test(
+    name = "assets_build_test",
+    size = "small",
+    tags = ["manual"],
+    targets = [
+        "@minecraft//1.21.1:assets",
     ],
 )

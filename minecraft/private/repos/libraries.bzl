@@ -1,4 +1,4 @@
-load("//minecraft/private/repos:integrity.bzl", "sha1_to_integrity")
+load("//minecraft/private/repos:download.bzl", "download_all")
 load("//minecraft/private/repos:naming.bzl", "LIBRARY_PLATFORMS")
 
 _SUPPORTED_OSES = ("linux", "osx", "windows")
@@ -38,35 +38,24 @@ def matches_library_platform(rules, platform):
 
 def _extract_libraries(manifest, platform):
     # type: (dict, string) -> list[dict]
-    artifacts = []
+    entries = []
     for lib in manifest.get("libraries", []):
         rules = lib.get("rules") or []
         if not matches_library_platform(rules, platform):
             continue
         artifact = (lib.get("downloads") or {}).get("artifact")
         if artifact:
-            artifacts.append(artifact)
-    return artifacts
-
-def _download_libraries(repository_ctx, artifacts):
-    # type: (repository_ctx, list[dict]) -> None
-    pending = [
-        repository_ctx.download(
-            url = artifact["url"],
-            output = "jars/" + artifact["path"],
-            integrity = sha1_to_integrity(artifact["sha1"]),
-            block = False,
-        )
-        for artifact in artifacts
-    ]
-    for download in pending:
-        download.wait()
+            entries.append({
+                "url": artifact["url"],
+                "output": "jars/" + artifact["path"],
+                "sha1": artifact["sha1"],
+            })
+    return entries
 
 def _minecraft_libraries_repo_impl(repository_ctx):
     # type: (repository_ctx) -> None
     manifest = json.decode(repository_ctx.read(repository_ctx.attr.manifest))
-    artifacts = _extract_libraries(manifest, repository_ctx.attr.platform)
-    _download_libraries(repository_ctx, artifacts)
+    download_all(repository_ctx, _extract_libraries(manifest, repository_ctx.attr.platform))
     repository_ctx.file("BUILD.bazel", content = _BUILD_CONTENT, executable = False)
 
 minecraft_libraries_repo = repository_rule(

@@ -1,3 +1,4 @@
+load("//minecraft/private/repos:assets.bzl", "minecraft_assets_repo")
 load("//minecraft/private/repos:download.bzl", "minecraft_download_repo")
 load("//minecraft/private/repos:hub.bzl", "minecraft_hub_repo")
 load("//minecraft/private/repos:libraries.bzl", "minecraft_libraries_repo")
@@ -6,6 +7,7 @@ load(
     "//minecraft/private/repos:naming.bzl",
     "DOWNLOAD_ARTIFACTS",
     "LIBRARY_PLATFORMS",
+    "assets_repo_name",
     "download_repo_name",
     "libraries_repo_name",
     "manifest_repo_name",
@@ -70,6 +72,10 @@ def _minecraft_module_impl(module_ctx):
                 manifest = manifest_label,
                 platform = platform,
             )
+        minecraft_assets_repo(
+            name = assets_repo_name(version),
+            manifest = manifest_label,
+        )
 
     minecraft_hub_repo(
         name = "minecraft",

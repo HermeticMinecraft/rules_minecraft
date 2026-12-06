@@ -4,6 +4,20 @@ _BUILD_TEMPLATE = """\
 exports_files([{output}], visibility = ["//visibility:public"])
 """
 
+def download_all(repository_ctx, entries):
+    # type: (repository_ctx, list[dict]) -> None
+    pending = [
+        repository_ctx.download(
+            url = entry["url"],
+            output = entry["output"],
+            integrity = sha1_to_integrity(entry["sha1"]),
+            block = False,
+        )
+        for entry in entries
+    ]
+    for download in pending:
+        download.wait()
+
 def _minecraft_download_repo_impl(repository_ctx):
     # type: (repository_ctx) -> None
     manifest = json.decode(repository_ctx.read(repository_ctx.attr.manifest))
