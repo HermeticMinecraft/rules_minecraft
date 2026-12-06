@@ -190,7 +190,7 @@
   "moduleExtensions": {
     "//minecraft:extensions.bzl%minecraft": {
       "general": {
-        "bzlTransitiveDigest": "wxDYk/do4PIDbx809nlVC8mxDJG1OdQ317SaTjK/x9E=",
+        "bzlTransitiveDigest": "Uey2nDz/epbzk3wcfTwr42a3PXNJQ9SkNzSOh+IFMjo=",
         "usagesDigest": "Acpn0rfk6LhqPyEqexjQ/O+T/GN+AQV91GOpddgbohs=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
@@ -231,6 +231,12 @@
               "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json",
               "download_key": "server_mappings",
               "output": "server_mappings.txt"
+            }
+          },
+          "minecraft_1_21_1_libraries": {
+            "repoRuleId": "@@//minecraft/private/repos:libraries.bzl%minecraft_libraries_repo",
+            "attributes": {
+              "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json"
             }
           },
           "minecraft": {

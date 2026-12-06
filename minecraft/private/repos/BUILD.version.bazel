@@ -27,3 +27,9 @@ alias(
     actual = "@{server_mappings_repo}//:server_mappings.txt",
     visibility = ["//visibility:public"],
 )
+
+alias(
+    name = "libraries",
+    actual = "@{libraries_repo}//:libraries",
+    visibility = ["//visibility:public"],
+)

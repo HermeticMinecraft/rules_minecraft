@@ -1,10 +1,12 @@
 load("//minecraft/private/repos:download.bzl", "minecraft_download_repo")
 load("//minecraft/private/repos:hub.bzl", "minecraft_hub_repo")
+load("//minecraft/private/repos:libraries.bzl", "minecraft_libraries_repo")
 load("//minecraft/private/repos:manifest.bzl", "minecraft_manifest_repo")
 load(
     "//minecraft/private/repos:naming.bzl",
     "DOWNLOAD_ARTIFACTS",
     "download_repo_name",
+    "libraries_repo_name",
     "manifest_repo_name",
 )
 
@@ -61,6 +63,10 @@ def _minecraft_module_impl(module_ctx):
                 download_key = key,
                 output = filename,
             )
+        minecraft_libraries_repo(
+            name = libraries_repo_name(version),
+            manifest = manifest_label,
+        )
 
     minecraft_hub_repo(
         name = "minecraft",

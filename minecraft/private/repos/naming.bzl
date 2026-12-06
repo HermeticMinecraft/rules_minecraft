@@ -23,3 +23,7 @@ def manifest_repo_name(version):
 def download_repo_name(version, key):
     # type: (string, string) -> string
     return "minecraft_{}_{}".format(sanitize_version(version), key)
+
+def libraries_repo_name(version):
+    # type: (string) -> string
+    return "minecraft_{}_libraries".format(sanitize_version(version))

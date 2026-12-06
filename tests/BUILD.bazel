@@ -15,5 +15,6 @@ build_test(
         "@minecraft//1.21.1:client_mappings",
         "@minecraft//1.21.1:server",
         "@minecraft//1.21.1:server_mappings",
+        "@minecraft//1.21.1:libraries",
     ],
 )

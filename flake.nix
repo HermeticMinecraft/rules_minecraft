@@ -24,7 +24,10 @@
         { pkgs, ... }:
         {
           devShells.default = pkgs.mkShell {
-            packages = with pkgs; [ bazel_9 ];
+            packages = with pkgs; [
+              bazel_9
+              jdk21
+            ];
           };
           treefmt = {
             projectRootFile = "flake.nix";
