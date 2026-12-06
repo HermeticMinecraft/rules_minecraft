@@ -190,14 +190,46 @@
   "moduleExtensions": {
     "//minecraft:extensions.bzl%minecraft": {
       "general": {
-        "bzlTransitiveDigest": "Wj2nhH3CHO5Zu2iNoqgHFwKq82ztFGitU6jPSwPQUAo=",
-        "usagesDigest": "e3OZ4QClNEdsTkDxd08D5WPtl97xDxAkTsajSDmlC9g=",
+        "bzlTransitiveDigest": "/9jyIzioFAylOogEJiag97s4LRisJKQLWySn4KVYuwM=",
+        "usagesDigest": "Acpn0rfk6LhqPyEqexjQ/O+T/GN+AQV91GOpddgbohs=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "minecraft_1_21_1_manifest": {
             "repoRuleId": "@@//minecraft/private/repos:manifest.bzl%minecraft_manifest_repo",
             "attributes": {
               "url": "https://piston-meta.mojang.com/v1/packages/c2edce3f2e7ea75b0bb0cdf778c6876aa00f2b14/1.21.1.json"
+            }
+          },
+          "minecraft_1_21_1_client": {
+            "repoRuleId": "@@//minecraft/private/repos:download.bzl%minecraft_download_repo",
+            "attributes": {
+              "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json",
+              "download_key": "client",
+              "output": "client.jar"
+            }
+          },
+          "minecraft_1_21_1_client_mappings": {
+            "repoRuleId": "@@//minecraft/private/repos:download.bzl%minecraft_download_repo",
+            "attributes": {
+              "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json",
+              "download_key": "client_mappings",
+              "output": "client_mappings.txt"
+            }
+          },
+          "minecraft_1_21_1_server": {
+            "repoRuleId": "@@//minecraft/private/repos:download.bzl%minecraft_download_repo",
+            "attributes": {
+              "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json",
+              "download_key": "server",
+              "output": "server.jar"
+            }
+          },
+          "minecraft_1_21_1_server_mappings": {
+            "repoRuleId": "@@//minecraft/private/repos:download.bzl%minecraft_download_repo",
+            "attributes": {
+              "manifest": "@@+minecraft+minecraft_1_21_1_manifest//:version.json",
+              "download_key": "server_mappings",
+              "output": "server_mappings.txt"
             }
           },
           "minecraft": {

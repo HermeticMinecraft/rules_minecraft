@@ -1,0 +1,29 @@
+alias(
+    name = "manifest",
+    actual = "@{manifest_repo}//:version.json",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "client",
+    actual = "@{client_repo}//:client.jar",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "client_mappings",
+    actual = "@{client_mappings_repo}//:client_mappings.txt",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "server",
+    actual = "@{server_repo}//:server.jar",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "server_mappings",
+    actual = "@{server_mappings_repo}//:server_mappings.txt",
+    visibility = ["//visibility:public"],
+)
